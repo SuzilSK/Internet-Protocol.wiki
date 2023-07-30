@@ -17,7 +17,7 @@ img
 
 ***
 
-### Read the Unix manual page for traceroute OR help for tracert. Experiment with the various options. Describe the three things that you found most useful in the result.   
+### 2. Read the Unix manual page for traceroute OR help for tracert. Experiment with the various options. Describe the three things that you found most useful in the result.   
 Answer the following question:      
 > a. Try tracert over google.com  
 img    
@@ -30,3 +30,35 @@ Ans. The number of hops between the computer and google.com can vary depending o
 first time? Observe and compare the difference and explain the reason.   
 img   
 Ans. When you use tracert with the -d option, it disables the hostname resolution. This means that the output will display the IP addresses of each hop along the route to the destination, but it won't attempt to resolve those IP addresses to hostnames. the comparison between the first and second are the no of hops difference because on the second time the computer to the google server might take a different path so it comes with 15 hops.
+
+***
+
+### 3. You have to read about NETSTAT from the manual page or help, before answering the below questions:   
+> a . Use netstat to display information about the routing table.  
+img      
+Ans. The output will show the routing table which includes information about the destination networks, gateway addresses, and network interfaces used to route packets to different destinations.   
+> b. Use netstat to display about ethernet statistics  
+img     
+Ans. To display about the ethernet statistics we should use netstat -e command which also includes the Ethernet statistics such as the number of packets sent, received, errors, and more.   
+
+***
+
+### 4. What is the purpose of NSLOOKUP? Answer the following questions below:  
+Ans. NSLOOKUP is used to obtain information about the DNS (domain name server) and ip address It allows users to retrieve DNS-related data, such as IP addresses associated with domain names, mail exchangers (MX records) for a domain, and the authoritative name servers responsible for a specific domain.    
+> a. Use nslookup to find out the internet address of the domain amrita.edu.   
+img   
+> b. What is the mail exchanger for the domain google.com.   
+img   
+Ans.The output will show the mail exchanger records for google.com, which specify the mail servers responsible for handling email messages for the domain.    
+c. What is the name server for amrita.edu.   
+img   
+Ans. the output will display the authoritative name server responsible for providing DNS information for the domain amrita.edu.
+
+***
+
+### What is ARP and RARP? Answer the following questions below:   
+Ans. 
+a. Use arp command to find the gateway address and host systems hardware address.
+b. How do you find the arp entries for a particular interface?
+c. How do delete an arp entry?
+d. How do you add and arp entry in arpcache?
