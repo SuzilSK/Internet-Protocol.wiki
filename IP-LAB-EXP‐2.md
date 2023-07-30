@@ -57,8 +57,22 @@ Ans. the output will display the authoritative name server responsible for provi
 ***
 
 ### What is ARP and RARP? Answer the following questions below:   
-Ans. 
-a. Use arp command to find the gateway address and host systems hardware address.
-b. How do you find the arp entries for a particular interface?
-c. How do delete an arp entry?
-d. How do you add and arp entry in arpcache?
+**ARP** stands for Address Resolution Protocol. It is a network protocol used to map an IP address to the corresponding MAC address in a local network. ARP is essential for communication between devices on the same network since frames require MAC addresses to reach their destination.   
+**RARP** stands for Reverse Address Resolution Protocol. It performs the reverse function of ARP. Instead of mapping an IP address to a MAC address, RARP maps a MAC address to an IP address. RARP is mainly used in diskless workstation scenarios, where the diskless system needs to obtain its IP address from a RARP server during boot-up.   
+> a. Use arp command to find the gateway address and host systems hardware address.  
+img    
+Ans. The output will display the ARP table, which includes the IP addresses, corresponding MAC addresses, and interface information for all the devices.   
+> b. How do you find the arp entries for a particular interface?  
+img   
+> c. How do delete an arp entry?   
+img   
+> d. How do you add and arp entry in arpcache?   
+img   
+
+***
+
+### 6. Read about TCPDUMP tool [use manual page]. Answer the questions below:
+a. Using tcpdump, get the information about the general incoming network traffic with domain
+names.
+b. Using tcpdump, get the information about the general incoming network traffic with ip
+address on specific interface.
