@@ -15,3 +15,13 @@ Using ping command on google.com we got the
 
 > Pinging local host (i.e localhost or 127.0.0.1) is done to test the connectivity of the network on your own computer. While pinging the localhost we are sending packets to our own machine and checking if it responds back. This can help you verify that the TCP/IP stack and network interface are working correctly. It is a simple way to ensure that the network communication within your own system is functioning as expected.
 
+***
+
+### Read the Unix manual page for traceroute OR help for tracert. Experiment with the various options. Describe the three things that you found most useful in the result.   
+Answer the following question:      
+> Try tracert over google.com   
+> Type tracert -d google.com   
+>> How many hops is your machine away from google.com? (Attach the output in the lab
+report)
+2. Wait for a while and execute the same command again. Is the output the same as the
+first time? Observe and compare the difference and explain the reason.
