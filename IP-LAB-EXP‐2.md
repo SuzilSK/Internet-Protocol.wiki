@@ -56,7 +56,7 @@ Ans. the output will display the authoritative name server responsible for provi
 
 ***
 
-### What is ARP and RARP? Answer the following questions below:   
+### 5. What is ARP and RARP? Answer the following questions below:   
 **ARP** stands for Address Resolution Protocol. It is a network protocol used to map an IP address to the corresponding MAC address in a local network. ARP is essential for communication between devices on the same network since frames require MAC addresses to reach their destination.   
 **RARP** stands for Reverse Address Resolution Protocol. It performs the reverse function of ARP. Instead of mapping an IP address to a MAC address, RARP maps a MAC address to an IP address. RARP is mainly used in diskless workstation scenarios, where the diskless system needs to obtain its IP address from a RARP server during boot-up.   
 > a. Use arp command to find the gateway address and host systems hardware address.  
@@ -71,8 +71,42 @@ img
 
 ***
 
-### 6. Read about TCPDUMP tool [use manual page]. Answer the questions below:
-a. Using tcpdump, get the information about the general incoming network traffic with domain
-names.
-b. Using tcpdump, get the information about the general incoming network traffic with ip
-address on specific interface.
+### 6. Read about TCPDUMP tool [use manual page]. Answer the questions below:   
+
+> a. Using tcpdump, get the information about the general incoming network traffic with domain names.
+img   
+> b. Using tcpdump, get the information about the general incoming network traffic with ip
+address on specific interface.   
+img   
+
+***
+
+### 7. Use Wireshark (Latest version) to solve the below scenarios, Use Evidence.pcapng as evidence file to answer the below questions.
+
+> a. You, as a SOC analyst noted that someone tried to send information (PING) to
+unknown IP address, and you are suspecting some malicious information might
+transferred in it. Analyze the traffic file.
+i. Find the data transferred.
+ii. Find the source and destination IP of that log.
+iii. Find the Data length (Bytes) and verify the checksum status on destination.
+
+b. Now you have found that some kind of file has been downloaded by insider in
+unencrypted web traffic. Your task is to
+i. Find the name and type of file.
+ii. Export that file from that web traffic, then analyze the file for any secret information.
+iii. Find the hostname in which the file is stored.
+
+c. Based upon their activities, auditing team has started investigation against them and
+found that the insider passed some sensitive information via call to someone. The traffic
+has been captured.
+i. Analyze the traffic and find those conversations and extract the sensitive information in
+it.
+ii. Find the call-ID when the status of the call is ringing.
+
+d. On further investigation, you have a suspect on some wireless device communications.
+List out the Bluetooth devices communications from this traffic and find the details
+about native Bluetooth adapter.
+i. Analyze the captured WPA handshake from this traffic and report in detail about it
+toyour administrator.
+ii. Geo locate all the endpoint of wireless devices.
+iii. Analyze the protocol level information transfer between wireless devices.
