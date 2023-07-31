@@ -118,24 +118,41 @@ address on specific interface.
 
 > a. You, as a SOC analyst noted that someone tried to send information (PING) to
 unknown IP address, and you are suspecting some malicious information might
-transferred in it. Analyze the traffic file.  
-i. Find the data transferred.    
-img1
-=> From the observation we came to know the data has been transferred from the ip 192.168.31.89 to the ip 192.168.31.16  
+transferred in it. Analyze the traffic file. 
+ 
+>> i. Find the data transferred.      
+![Screenshot from 2023-07-30 22-23-09](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/585a342f-4d6d-41a9-b960-ae76399252c9)   
 
-ii. Find the source and destination IP of that log.
-img2  
-=> data has been transferred from the source ip 192.168.31.89 to the destination ip 192.168.31.16
+=> From the observation we came to know the data has been transferred from the ip 192.168.31.89 to the ip 192.168.31.16    
 
-iii. Find the Data length (Bytes) and verify the checksum status on destination.   
-img3  
-=> Data length (8 Bytes) and the checksum status is 0xefc6 (correct).
+>> ii. Find the source and destination IP of that log.   
+
+![image](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/972e3406-801d-468e-a765-95355844ad3b)   
+
+=> data has been transferred from the source ip 192.168.31.89 to the destination ip 192.168.31.16   
+
+>> iii. Find the Data length (Bytes) and verify the checksum status on destination.     
+
+![Screenshot from 2023-07-31 22-11-10](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/f3d72365-8270-4cc1-b4b6-190eaf28a046)  
+
+=> Data length (8 Bytes) and the checksum status is 0xefc6 (correct).   
 
 > b. Now you have found that some kind of file has been downloaded by insider in
 unencrypted web traffic. Your task is to
-i. Find the name and type of file.
-ii. Export that file from that web traffic, then analyze the file for any secret information.
+
+>> i. Find the name and type of file.   
+
+=> ![Screenshot from 2023-07-31 22-24-38](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/e8d12393-d783-4671-ab0b24587a341807)   
+
+>> ii. Export that file from that web traffic, then analyze the file for any secret information.
+
+=> the exported file is a image file format jpg    
+![Screenshot from 2023-07-31 22-37-40](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/4d282486-48e9-4fd7-9aae-cf1726e36309)   
+![Screenshot from 2023-07-31 22-37-58](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/2f5ac3b3-13da-41ee-9859-fff9b4ce3591)
+
 iii. Find the hostname in which the file is stored.
+
+=> ![Screenshot from 2023-07-31 22-41-03](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/a22b5cb6-d4c0-4d7f-887d-9260721441cb)
 
 c. Based upon their activities, auditing team has started investigation against them and
 found that the insider passed some sensitive information via call to someone. The traffic
