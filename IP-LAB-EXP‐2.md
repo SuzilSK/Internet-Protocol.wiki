@@ -131,7 +131,7 @@ transferred in it. Analyze the traffic file.
 
 => data has been transferred from the source ip 192.168.31.89 to the destination ip 192.168.31.16   
 
->> iii. Find the Data length (Bytes) and verify the checksum status on destination.     
+>> iii. Find the Data length (Bytes) and verify the checksum status on destination.      
 
 ![Screenshot from 2023-07-31 22-11-10](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/f3d72365-8270-4cc1-b4b6-190eaf28a046)  
 
@@ -142,29 +142,47 @@ unencrypted web traffic. Your task is to
 
 >> i. Find the name and type of file.   
 
-=> ![Screenshot from 2023-07-31 22-24-38](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/e8d12393-d783-4671-ab0b24587a341807)   
-
->> ii. Export that file from that web traffic, then analyze the file for any secret information.
+=> ![Screenshot from 2023-07-31 22-24-38](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/d58f6615-7bf1-4302-bf1c-0d7d7820914b)
+  
+>> ii. Export that file from that web traffic, then analyze the file for any secret information.   
 
 => the exported file is a image file format jpg    
 ![Screenshot from 2023-07-31 22-37-40](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/4d282486-48e9-4fd7-9aae-cf1726e36309)   
 ![Screenshot from 2023-07-31 22-37-58](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/2f5ac3b3-13da-41ee-9859-fff9b4ce3591)
 
-iii. Find the hostname in which the file is stored.
+iii. Find the hostname in which the file is stored.   
 
 => ![Screenshot from 2023-07-31 22-41-03](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/a22b5cb6-d4c0-4d7f-887d-9260721441cb)
 
-c. Based upon their activities, auditing team has started investigation against them and
+> c. Based upon their activities, auditing team has started investigation against them and
 found that the insider passed some sensitive information via call to someone. The traffic
-has been captured.
-i. Analyze the traffic and find those conversations and extract the sensitive information in
-it.
-ii. Find the call-ID when the status of the call is ringing.
+has been captured.   
 
-d. On further investigation, you have a suspect on some wireless device communications.
+>> i. Analyze the traffic and find those conversations and extract the sensitive information in it.   
+
+=> in this conversation a guy was sharing a sensitive password to someone   
+
+![Screenshot from 2023-07-31 23-00-07](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/f5dd706c-4c97-4597-9519-d76e8126612e)
+
+ii. Find the call-ID when the status of the call is ringing.   
+
+=> ![Screenshot from 2023-07-31 23-11-36](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/1343e730-860d-4c33-8a99-67f456a07be4)
+
+> d. On further investigation, you have a suspect on some wireless device communications.
 List out the Bluetooth devices communications from this traffic and find the details
-about native Bluetooth adapter.
-i. Analyze the captured WPA handshake from this traffic and report in detail about it
-toyour administrator.
-ii. Geo locate all the endpoint of wireless devices.
-iii. Analyze the protocol level information transfer between wireless devices.
+about native Bluetooth adapter.   
+
+![Screenshot from 2023-07-31 23-15-26](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/6f38aaf1-36b7-43ef-8c9f-85b296ad98e4)
+
+>> i. Analyze the captured WPA handshake from this traffic and report in detail about it
+toyour administrator.   
+
+=> ![Screenshot from 2023-07-31 23-17-45](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/df822fa3-ecb8-4463-924f-e4959bce0843)
+
+>> ii. Geo locate all the endpoint of wireless devices.   
+
+=> ![Screenshot from 2023-07-31 23-33-03](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/9b3fad87-dd2a-44a7-8057-a72291c7b43c)
+
+>> iii. Analyze the protocol level information transfer between wireless devices.   
+
+=>  ![Screenshot from 2023-07-31 23-37-03](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/41abae11-3171-4ffd-8698-70883865334c)
