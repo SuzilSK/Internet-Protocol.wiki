@@ -1,18 +1,24 @@
 ###  1. Understand PING and document it, then answer the following question:
 
 * Use ping on google.com and document your results on the output you received. [Find the IP address, Time to live value, and round-trip time value from the results you got].    
-img   
+
+![Screenshot 2023-07-30 200605](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/cd3e8c1c-718a-4f39-9254-782cf6e2e51b)   
+ 
 Using ping command on google.com we got the 
 > i. IP address IPv6: 2404:6800:4007:824::200e   
 > ii. Time to live value: 58   
 > iii. round-trip time: Average=104ms   
 
 * By default, ping will send 4 packets to check the details, here you must send 8 packets to check the output over google.com. Explain the purpose of doing it.
-img   
+
+![Screenshot 2023-07-30 202008](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/1b95d77c-a811-4f0d-8729-7cc666bf731b)   
+
 > Ans. from the command ping /n 8 google.com 8 packets can be sent instead of the default 4 is to gather more data points and get a more accurate connection of the network performance between the source computer and destination server. By increasing the number of packet calculation is more reliable, better assess and avoid any potential packet loss or fluctuations in latency.  
 
-* Ping your local host. Explain the purpose of doing it.
-img   
+* Ping your local host. Explain the purpose of doing it.   
+
+![Screenshot 2023-07-30 202531](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/1e44b0ea-382e-480e-a421-3255e5124693)    
+
 > Ans. Pinging local host (i.e localhost or 127.0.0.1) is done to test the connectivity of the network on your own computer. While pinging the localhost we are sending packets to our own machine and checking if it responds back. This can help you verify that the TCP/IP stack and network interface are working correctly. It is a simple way to ensure that the network communication within your own system is functioning as expected.
 
 ***
@@ -20,25 +26,34 @@ img
 ### 2. Read the Unix manual page for traceroute OR help for tracert. Experiment with the various options. Describe the three things that you found most useful in the result.   
 Answer the following question:      
 > a. Try tracert over google.com  
-img    
+
+![Screenshot 2023-07-30 203823](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/372e83e9-524d-4e86-aa60-18cf066c7b3b)    
+
 > b. Type tracert -d google.com   
-img   
->> i.How many hops is your machine away from google.com? (Attach the output in the lab
-report)   
+
+![Screenshot 2023-07-30 204727](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/ebde38ca-0909-422f-8a3d-e3901d579d49)   
+
+>> i.How many hops is your machine away from google.com? (Attach the output in the lab report)       
 Ans. The number of hops between the computer and google.com can vary depending on the geographic location and network topology. To determine the number of hops we should examine the output of the tracert command. by the observation it shows the last hop is 14. so the last number will indicate the number of hops taken to reach google.com.   
 >> ii. Wait for a while and execute the same command again. Is the output the same as the
 first time? Observe and compare the difference and explain the reason.   
-img   
+
+![Screenshot 2023-07-30 205050](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/70666010-69a2-45d4-8441-5d58bf19b8cf)   
+
 Ans. When you use tracert with the -d option, it disables the hostname resolution. This means that the output will display the IP addresses of each hop along the route to the destination, but it won't attempt to resolve those IP addresses to hostnames. the comparison between the first and second are the no of hops difference because on the second time the computer to the google server might take a different path so it comes with 15 hops.
 
 ***
 
 ### 3. You have to read about NETSTAT from the manual page or help, before answering the below questions:   
 > a . Use netstat to display information about the routing table.  
-img      
+
+![Screenshot 2023-07-30 210123](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/ef0df837-ec03-4735-850c-2cb318d55487)   
+
 Ans. The output will show the routing table which includes information about the destination networks, gateway addresses, and network interfaces used to route packets to different destinations.   
 > b. Use netstat to display about ethernet statistics  
-img     
+
+![Screenshot 2023-07-30 210406](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/61223424-828b-4d08-8213-cbe324d4e6c9)   
+
 Ans. To display about the ethernet statistics we should use netstat -e command which also includes the Ethernet statistics such as the number of packets sent, received, errors, and more.   
 
 ***
@@ -46,12 +61,18 @@ Ans. To display about the ethernet statistics we should use netstat -e command w
 ### 4. What is the purpose of NSLOOKUP? Answer the following questions below:  
 Ans. NSLOOKUP is used to obtain information about the DNS (domain name server) and ip address It allows users to retrieve DNS-related data, such as IP addresses associated with domain names, mail exchangers (MX records) for a domain, and the authoritative name servers responsible for a specific domain.    
 > a. Use nslookup to find out the internet address of the domain amrita.edu.   
-img   
-> b. What is the mail exchanger for the domain google.com.   
-img   
+
+![Screenshot 2023-07-30 210851](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/d70f51b4-59f1-448b-acdd-18af51dc7e7f)   
+
+> b. What is the mail exchanger for the domain google.com. 
+  
+![Screenshot 2023-07-30 211132](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/92e27214-e6cb-4db2-b845-70c406da57bd)   
+
 Ans.The output will show the mail exchanger records for google.com, which specify the mail servers responsible for handling email messages for the domain.    
 c. What is the name server for amrita.edu.   
-img   
+
+![Screenshot 2023-07-30 211349](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/a1095181-b35f-40ec-b67f-335a19e3b1d7)   
+
 Ans. the output will display the authoritative name server responsible for providing DNS information for the domain amrita.edu.
 
 ***
@@ -60,24 +81,36 @@ Ans. the output will display the authoritative name server responsible for provi
 **ARP** stands for Address Resolution Protocol. It is a network protocol used to map an IP address to the corresponding MAC address in a local network. ARP is essential for communication between devices on the same network since frames require MAC addresses to reach their destination.   
 **RARP** stands for Reverse Address Resolution Protocol. It performs the reverse function of ARP. Instead of mapping an IP address to a MAC address, RARP maps a MAC address to an IP address. RARP is mainly used in diskless workstation scenarios, where the diskless system needs to obtain its IP address from a RARP server during boot-up.   
 > a. Use arp command to find the gateway address and host systems hardware address.  
-img    
+ 
+![Screenshot 2023-07-30 213213](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/ae431ba5-69a6-43b8-961b-eeb8b5c06737)   
+
 Ans. The output will display the ARP table, which includes the IP addresses, corresponding MAC addresses, and interface information for all the devices.   
 > b. How do you find the arp entries for a particular interface?  
-img   
+
+![Screenshot 2023-07-30 213453](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/9e4cebf3-4d02-4537-a588-e661b655eefa)   
+
 > c. How do delete an arp entry?   
-img   
+
+![Screenshot 2023-07-30 213546](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/8ba77d03-fe33-44bd-a1aa-c98174a87449)   
+
 > d. How do you add and arp entry in arpcache?   
-img   
+
+![Screenshot 2023-07-30 213605](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/3b75548b-ce90-490e-811b-5a9b166e8c52)   
+
 
 ***
 
 ### 6. Read about TCPDUMP tool [use manual page]. Answer the questions below:   
 
 > a. Using tcpdump, get the information about the general incoming network traffic with domain names.
-img   
+
+![Screenshot from 2023-07-30 21-47-04](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/a5146472-f9bd-4734-aace-967072189a42)   
+
 > b. Using tcpdump, get the information about the general incoming network traffic with ip
 address on specific interface.   
-img   
+
+![Screenshot from 2023-07-30 21-47-18](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/c193be1e-5baa-4c47-bd44-9fd9ec077dfe)   
+
 
 ***
 
