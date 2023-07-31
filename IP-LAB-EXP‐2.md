@@ -118,8 +118,10 @@ address on specific interface.
 
 > a. You, as a SOC analyst noted that someone tried to send information (PING) to
 unknown IP address, and you are suspecting some malicious information might
-transferred in it. Analyze the traffic file.
-i. Find the data transferred.
+transferred in it. Analyze the traffic file.  
+i. Find the data transferred.    
+img1
+=> From the observation we came to know the data has been transferred from the ip 
 ii. Find the source and destination IP of that log.
 iii. Find the Data length (Bytes) and verify the checksum status on destination.
 
