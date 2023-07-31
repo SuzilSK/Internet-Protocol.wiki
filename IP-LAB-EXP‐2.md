@@ -121,11 +121,17 @@ unknown IP address, and you are suspecting some malicious information might
 transferred in it. Analyze the traffic file.  
 i. Find the data transferred.    
 img1
-=> From the observation we came to know the data has been transferred from the ip 
-ii. Find the source and destination IP of that log.
-iii. Find the Data length (Bytes) and verify the checksum status on destination.
+=> From the observation we came to know the data has been transferred from the ip 192.168.31.89 to the ip 192.168.31.16  
 
-b. Now you have found that some kind of file has been downloaded by insider in
+ii. Find the source and destination IP of that log.
+img2  
+=> data has been transferred from the source ip 192.168.31.89 to the destination ip 192.168.31.16
+
+iii. Find the Data length (Bytes) and verify the checksum status on destination.   
+img3  
+=> Data length (8 Bytes) and the checksum status is 0xefc6 (correct).
+
+> b. Now you have found that some kind of file has been downloaded by insider in
 unencrypted web traffic. Your task is to
 i. Find the name and type of file.
 ii. Export that file from that web traffic, then analyze the file for any secret information.
