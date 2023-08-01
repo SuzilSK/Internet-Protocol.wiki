@@ -185,4 +185,5 @@ toyour administrator.
 
 >> iii. Analyze the protocol level information transfer between wireless devices.   
 
-=>  ![Screenshot from 2023-07-31 23-37-03](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/41abae11-3171-4ffd-8698-70883865334c)
+=>  ![Screenshot from 2023-08-01 11-37-41](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/fd17ab8f-6395-4b02-892c-5d87ed7adfa8)
+
