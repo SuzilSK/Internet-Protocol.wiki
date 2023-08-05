@@ -97,7 +97,7 @@ the text of the Bill of Rights?
 
 ***
 
-## **TASK 3**
+## **TASK 4**
 * # 4. Finally, let’s try visiting a website that is password-protected and examining the sequence of HTTP messages exchanged for such a site. The URL http://gaia.cs.umass.edu/wiresharklabs/protected_pages/HTTP-wireshark-file5.html is password protected. The username is “Wireshark-students” (without the quotes), and the password is “network” (again, without the quotes). So, let’s access this “secure” password-protected site. Go Through this link before answering this question: HTTP Authentication Schemes (userland.com)
 Do the following:
 • Make sure your browser’s cache is cleared, as discussed above, and close your browser. Then, start
