@@ -40,14 +40,14 @@ ANS:
 ANS: 
 ![image](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/35a939f0-a9b0-419c-bb53-8718d0039ce4)
 
-> d) What values in the DHCP discover message differentiate this message from the DHCP request message?
+> d) What values in the DHCP discover message differentiate this message from the DHCP request message?     
 ANS: The message type value differentiates from the discover and request message. 1 is for discover and 3 is for request.    
 
-> e) What is the value of the Transaction-ID in each of the first four (Discover/Offer/Request/ACK) DHCP messages? What are the values of the Transaction-ID in the second set (Request/ACK) set of DHCP messages? What is the purpose of the Transaction-ID field?     
+> e) What is the value of the Transaction-ID in each of the first four (Discover/Offer/Request/ACK) DHCP messages? What are the values of the Transaction-ID in the second set (Request/ACK) set of DHCP messages? What is the purpose of the Transaction-ID field?      
 ANS: The purpose is to differentiate between the groups of messages.    
 ![image](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/2ae03fcf-59ae-452c-8547-1d782979522b)
 
-f) A host uses DHCP to obtain an IP address, among other things. But a host’s IP address is not confirmed until the end of the four-message exchange! If the IP address is not set until the end of the four-message exchange, then what values are used in the IP datagrams in the four-message exchange? For each of the four DHCP messages (Discover/Offer/Request/ACK DHCP), indicate the source and destination IP addresses that are carried in the encapsulating IP datagram.
+f) A host uses DHCP to obtain an IP address, among other things. But a host’s IP address is not confirmed until the end of the four-message exchange! If the IP address is not set until the end of the four-message exchange, then what values are used in the IP datagrams in the four-message exchange? For each of the four DHCP messages (Discover/Offer/Request/ACK DHCP), indicate the source and destination IP addresses that are carried in the encapsulating IP datagram.        
 ANS:   
 >> Discover Src – 0.0.0.0, Dst – 255.255.255.255   
  
@@ -61,11 +61,11 @@ ANS:
 ANS: 
 ![image](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/167619f8-c46f-4a0b-b269-be9e343b37e8)
 
-> h) What IP address is the DHCP server offering to your host in the DHCP Offer message? Indicate which DHCP message contains the offered DHCP address.   
+> h) What IP address is the DHCP server offering to your host in the DHCP Offer message? Indicate which DHCP message contains the offered DHCP address.    
 ANS: 10.11.129.124 is the offered ip address by the DHCP server.
 
 > i) In the example screenshot in this assignment, there is no relay agent between the host and the DHCP server. What values in the trace indicate the absence of a relay agent? Is there a relay agent in your experiment? If so what is the IP address of the agent?     
-ANS: Since the IP is 0.0.0.0 it is telling us that there is no relay agent. If there were an IP there then we could give values in the trace. so we dont have the IP address of the agent.
+ANS: Since the IP is 0.0.0.0 it is telling us that there is no relay agent. If there were an IP there then we could give values in the trace. so we dont have the IP address of the agent. 
 
 > j) Explain the purpose of the router and subnet mask lines in the DHCP offer message.   
 ANS: To show us the default gateway.
