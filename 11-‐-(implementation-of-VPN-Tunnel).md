@@ -342,5 +342,11 @@ In tun_client.py , the following line can be added to route packets meant for 19
 os.system("ip route add 192.168.60.0/24 dev {}".format(ifname))
 
 since i incorporated this command in the code itself i omitted this 
-
+On Host U, after the routing is done, 192.168.60.20 is pinged again as shown below.
  
+![Screenshot from 2023-10-26 14-24-03](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/c25d09a3-351b-4785-bcfd-e362a3ef5c58)
+
+On the VPN Server, we can now see that the ICMP packets are received as shown below.
+
+![Screenshot from 2023-10-24 18-24-15](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/27e17004-e06e-4822-b0ec-a6962da8fe6b)
+
