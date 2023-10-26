@@ -33,6 +33,8 @@ checked and configured according to the diagram and tested using ping command in
 
 ***
 
+***
+
 # Task 2: Create and Configure TUN Interface
  
 ## Task 2.a: Name of the Interface
@@ -63,6 +65,8 @@ time.sleep(10)
 the above code create a new TUN interface suz0
 ip address | grep suz0
 ![Screenshot from 2023-10-23 20-00-30](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/a310ea32-b514-4c2a-9280-72e3757d9fe0)
+
+***
 
 ## Task 2.b: Set up the TUN Interface
 
@@ -102,6 +106,8 @@ while True:
 
 In the first line, UP, LOWER_UP indicates that the suz0 tunnel interface is enabled,and the device is connected to the network.    
 The last line indicates that the IP address subnet 192.168.53.99/24 was assigned tothe tun interface.
+
+***
 
 ## Task 2.c: Read from the TUN Interface
 
@@ -167,6 +173,174 @@ However, tun.py does not print anything. This is because the host would be withi
 
 ![Screenshot from 2023-10-24 13-34-21](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/8d38ce2f-e031-4629-9fd1-c580200e51eb)
 
+***
+
 ## Task 2.d: Write to the TUN Interface
 
+After getting a packet from the TUN interface, if this packet is an ICMP echo request packet, construct a corresponding echo reply packet and write it to the TUN interface. Please provide evidence to show that the code works as expected.    
+the above process can be done by using this code
 
+```python
+#!/usr/bin/python3
+import fcntl
+import struct
+import os
+import time
+from scapy.all import *
+
+TUNSETIFF = 0x400454ca
+IFF_TUN = 0x0001
+IFF_TAP = 0x0002
+IFF_NO_PI = 0x1000
+
+# Create the tun interface
+tun = os.open("/dev/net/tun", os.O_RDWR)
+ifr = struct.pack('16sH', b'suz%d', IFF_TUN | IFF_NO_PI)
+ifname_bytes = fcntl.ioctl(tun, TUNSETIFF, ifr)
+
+# Get the interface name
+ifname = ifname_bytes.decode('UTF-8')[:16].strip("\x00")
+print("Interface Name: {}".format(ifname))
+
+# Configure the network interface
+os.system("ip addr add 192.168.53.99/24 dev {}".format(ifname))
+os.system("ip link set dev {} up".format(ifname))
+
+# Function to check if a packet is an ICMP echo request
+def check_icmp_req(bytes_in):
+    pkt_in = IP(bytes_in)
+    if ICMP in pkt_in and pkt_in[ICMP].type == 8:
+        return True
+    return False
+
+# Function to create an ICMP echo reply
+def create_icmp_reply(bytes_in):
+    pkt_in = IP(bytes_in)
+    ip_out = IP(src=pkt_in.dst, dst=pkt_in.src)
+    pkt_out = ip_out / pkt_in.payload
+    pkt_out[ICMP].type = 0
+    return bytes(pkt_out)
+
+while True:
+    try:
+        # Get a packet from the tun interface
+        packet = os.read(tun, 2048)
+        
+        # Check if the packet is an ICMP echo request
+        if check_icmp_req(packet):
+            # Create an ICMP echo reply packet
+            reply_bytes = create_icmp_reply(packet)
+            
+            # Write the reply to the tun interface
+            os.write(tun, reply_bytes)
+        else:
+            # Process the packet using Scapy
+            ip = IP(packet)
+            print(ip.summary())
+    
+    except Exception as e:
+        print(f"Error processing packet: {e}")
+    
+    time.sleep(1)  # Adjust the sleep time as needed```
+
+
+![Screenshot from 2023-10-24 13-34-13](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/facf1a50-8bb7-4b66-9c65-d0430f712fd0)
+
+
+Instead of writing an IP packet to the interface, write some arbitrary data to
+the interface, and report your observation.
+
+code for this 
+
+```python
+#!/usr/bin/python3
+import fcntl
+import struct
+import os
+import time
+from scapy.all import *
+
+TUNSETIFF = 0x400454ca
+IFF_TUN = 0x0001
+IFF_TAP = 0x0002
+IFF_NO_PI = 0x1000
+
+# Create the tun interface
+tun = os.open("/dev/net/tun", os.O_RDWR)
+ifr = struct.pack('16sH', b'suz%d', IFF_TUN | IFF_NO_PI)
+ifname_bytes = fcntl.ioctl(tun, TUNSETIFF, ifr)
+
+# Get the interface name
+ifname = ifname_bytes.decode('UTF-8')[:16].strip("\x00")
+print("Interface Name: {}".format(ifname))
+
+# Configure the network interface
+os.system("ip addr add 192.168.53.99/24 dev {}".format(ifname))
+os.system("ip link set dev {} up".format(ifname))
+
+# Function to check if a packet is an ICMP echo request
+def check_icmp_req(bytes_in):
+    pkt_in = IP(bytes_in)
+    if ICMP in pkt_in and pkt_in[ICMP].type == 8:
+        return True
+    return False
+
+while True:
+    try:
+        # Get a packet from the tun interface
+        packet = os.read(tun, 2048)
+        
+        # Check if the packet is an ICMP echo request
+        if check_icmp_req(packet):
+            # Write arbitrary data to the tun interface
+            os.write(tun, bytes("arbitrary data", encoding="utf-8"))
+        else:
+            # Process the packet using Scapy
+            ip = IP(packet)
+            print(ip.summary())
+    
+    except Exception as e:
+        print(f"Error processing packet: {e}")
+    
+    time.sleep(1)  # Adjust the sleep time as needed
+```
+
+![Screenshot from 2023-10-24 13-34-21](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/206ba386-28a6-48c5-bca5-06434fc2f692)
+
+When sudo ./suz2d_2.py is run, WireShark can be used to capture the packets in lin0 interface. After ping 192.168.53.20 is executed in a new terminal, WireShark logs the following packets:
+![Screenshot from 2023-10-26 19-59-15](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/852caddd-4989-496a-890b-e557be48ffa5)
+
+Based on the above, it can be observed that because arbitrary data instead of IP packets were written to the interface, the bytes written to the tunnel were not valid and the request pings do not receive responses.
+
+
+***
+
+# Task 3: Send the IP Packet to VPN Server Through a Tunnel    
+
+On Host U, a host in 192.168.53.0/24 , 192.168.53.20 was pinged as seen below.    
+![Screenshot from 2023-10-26 20-05-53](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/540bec44-42a1-42db-8bc3-753072a01f70)
+
+As seen, the packets are transmitted but there were no ICMP echo reply packets.
+At the same time, Inside: 192.168.53.99 --> 192.168.53.20 statements are printed on the VPN Server as seen below.
+
+![Screenshot from 2023-10-24 18-11-05](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/f0d61b6f-53be-46ec-8f31-24391120f4fa)
+
+Our ultimate goal is to access the hosts inside the private network 192.168.60.0/24 using the tunnel. Let us ping Host V, and see whether the ICMP packet is sent to VPN Server through the tunnel. If not, what are the problems?
+
+On Host U, a host in 192.168.60.0/24 , 192.168.60.20 , is pinged as shown below. Note that suz_client.py should still be running in a separate terminal.
+
+![Screenshot from 2023-10-24 18-23-47](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/ab77e370-4981-4480-ba5c-be4bc2c2929d)
+
+However, the VPN Server does not receive the packets and thus the suz_server.py script does not output anything as seen below.
+
+![Screenshot from 2023-10-24 18-14-46](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/425a264c-0775-4a7e-bf57-2655e4f0643d)
+
+we need to solve this problem, so the ping packet can be sent through the tunnel. This is done through routing, i.e., packets going to the 192.168.60.0/24 network should be routed to the TUN interface and be given to the suz_client.py program.
+
+In tun_client.py , the following line can be added to route packets meant for 192.168.60.0/24 through the lin0 tunnel.
+
+os.system("ip route add 192.168.60.0/24 dev {}".format(ifname))
+
+since i incorporated this command in the code itself i omitted this 
+
+ 
