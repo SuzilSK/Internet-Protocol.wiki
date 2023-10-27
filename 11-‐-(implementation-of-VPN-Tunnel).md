@@ -241,7 +241,8 @@ while True:
     except Exception as e:
         print(f"Error processing packet: {e}")
     
-    time.sleep(1)  # Adjust the sleep time as needed```
+    time.sleep(1)  # Adjust the sleep time as needed
+```
 
 
 ![Screenshot from 2023-10-24 13-34-13](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/facf1a50-8bb7-4b66-9c65-d0430f712fd0)
@@ -250,7 +251,7 @@ while True:
 Instead of writing an IP packet to the interface, write some arbitrary data to
 the interface, and report your observation.
 
-code for this 
+## code
 
 ```python
 #!/usr/bin/python3
@@ -350,7 +351,7 @@ On the VPN Server, we can now see that the ICMP packets are received as shown be
 
 ![Screenshot from 2023-10-24 18-24-15](https://github.com/SuzilSK/Internet-Protocol/assets/129137449/27e17004-e06e-4822-b0ec-a6962da8fe6b)
 
-this code is used before the transferring of ICMP to the internal network
+## this code is used before the transferring of ICMP to the internal network
 
 ```python
 #!/usr/bin/python3
@@ -428,9 +429,9 @@ finally:
     sock.close()
 ```
 
-after this we will use the other client.py code to send ICMP packet to the internal network 192.168.60.1
+## after this we will use the other client.py code to send ICMP packet to the internal network 192.168.60.1
 
- ```python
+```python
 #!/usr/bin/python3
 import fcntl
 import struct
@@ -496,11 +497,11 @@ while True:
     
     time.sleep(1)  # Adjust the sleep time as needed
 
-    ```
+```
 
 now the server program
 
-server program for task 3
+## server program for task 3
 
 ```python
 #!/usr/bin/python3
@@ -520,6 +521,8 @@ while True:
     print("Inside: {} --> {}".format(pkt.src, pkt.dst))
 ```
 
+***
+
 # Task 4: Set Up the VPN Server
 
 After tun server.py gets a packet from the tunnel, it needs to feed the packet to the kernel, so the kernel can route the packet towards its final destination. This needs to be done through a TUN interface, just like what we did in Task 2. Please modify tun server.py, so it can do the following:
@@ -528,7 +531,7 @@ After tun server.py gets a packet from the tunnel, it needs to feed the packet t
 • Write the packet to the TUN interface.
 Before running the modified tun server.py, we need to enable the IP forwarding. Unless specifi-cally configured, a computer will only act as a host, not as a gateway. VPN Server needs to forward packetsbetween the private network and the tunnel, so it needs to function as a gateway. We need to enable the IP forwarding for a computer to behave like a gateway. IP forwarding can be enabled using the following command:
 
-$ sudo sysctl net.ipv4.ip_forward=1
+**$ sudo sysctl net.ipv4.ip_forward=1**
 
 since i have already incorporated this command in the program itself we can skip this command
 
@@ -663,11 +666,13 @@ wireshark output is
 
 As seen, Host V receives the echo request packets from the Host U / VPN Client, meaning that the task was performed successfully.
 
+***
+
 # Task 5: Handling Traffic in Both Directions
 
 On Host V, the default gateway has to be set as the Gateway with the following command:
 
-### server code for task 5
+## server code for task 5
 ```python
 #!/usr/bin/python3
 import fcntl
@@ -725,7 +730,7 @@ while True:
             sock.sendto(packet, (ip, port))
 ```
 
-### client code 
+## client code 
 
 ```python
 #!/usr/bin/python3
