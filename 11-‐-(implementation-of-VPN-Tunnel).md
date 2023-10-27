@@ -40,6 +40,7 @@ checked and configured according to the diagram and tested using ping command in
 ## Task 2.a: Name of the Interface
 
 ```python
+#!/usr/bin/python3
 import fcntl
 import struct
 import os
